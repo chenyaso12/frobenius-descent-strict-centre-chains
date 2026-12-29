@@ -1,0 +1,1412 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Triple degeneracy and Frobenius descent for a strict chain of polynomial centres},pdfauthor={Pengcheng Chen}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\kk}{K(T)}
+\DeclareMathOperator{\lc}{lc}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]
+\title{Triple degeneracy and Frobenius descent\\
+for a strict chain of polynomial centres}
+\author{Pengcheng Chen}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the polynomial solutions of a split Thue equation of degree
+$d\ge7$ over an algebraically closed field of arbitrary positive
+characteristic. The polynomial centres have strictly increasing
+degrees after the zero centre. A product of differential determinants
+over the nondegenerate triples gives a degree bound even when some
+determinants vanish. When the characteristic divides the degree,
+ordinary Frobenius descent can fail. We first remove a common scale
+and then fix three centres on the projective line. At the maximal
+common Frobenius level, the degree bound excludes nondegeneracy
+and the differential equation for complete degeneracy forces a
+further descent. No coprimality of the centres is required.
+\end{abstract}
+
+\section{The equation}
+
+Let $K$ be algebraically closed of prime characteristic $p$ and
+$d=n+1\ge7$. All centre indices run from $0$ to $n$. Take $x_0=0$ and
+$x_i\in K[T]$ of degrees $0<h_1<\dots<h_n$ for $1\le i\le n$.
+Write $h_0=0$ as an indexing convention. Put
+\[
+ P(z)=\prod_i(z-x_i),\quad f(z)=P(z)+1 .
+\]
+We consider
+\begin{equation}\label{eq:main}
+ \prod_i(X-x_iY)+Y^d=1,\qquad X,Y\in K[T].
+\end{equation}
+\begin{theorem}\label{thm:main}
+The solutions of \eqref{eq:main} are precisely
+$\zeta(1,0)$ and $\zeta(x_i,1)$ with $\zeta\in K$ and $\zeta^d=1$.
+\end{theorem}
+
+In characteristic zero, Ziegler \cite[Theorem~1]{Z} imposed an additional
+separation between the two highest degrees. The argument for strict
+degrees in \cite[Sections~2--4]{C} supplies the order-unit method, the
+exponent identities and the differential product used below.
+In positive characteristic the expected leading term of a determinant
+may vanish. An earlier treatment \cite[Section~3]{Early} assumed
+nondegeneracy on every orbit of triples. Here we allow any mixture of
+degenerate and nondegenerate triples. The Galois action need only be
+transitive on individual roots. We give the necessary arguments in full.
+
+Sections~2--5 already give the classification for $p\ge6d-8$.
+Sections~6--9 complete the case $p\nmid d$, and Section~10 gives
+a second elimination for its two exceptional leading systems.
+Sections~11--13 treat $p\mid d$. The example in Section~5 explains
+why this case requires a separate descent.
+
+\section{Conjugate degrees in the polynomial order}
+
+Use degree at infinity in $K((T^{-1}))$, with $\deg 0=-\infty$.
+The notation $O(T^b)$ means degree at most $b$. For $i\ne j$ write
+$w_{ij}=\deg(x_i-x_j)=\max(h_i,h_j)$, and put $w_{ii}=0$. Set
+\[
+ S_i=\sum_jw_{ij}=i h_i+\sum_{j>i}h_j,\quad S=S_0=S_1,\qquad
+ D=\sum_{i<j} w_{ij}=\sum_{j=1}^n jh_j .
+\]
+Let $\Delta_i=\prod_{j\ne i}(x_i-x_j)$. The identity
+\[
+ f(x_i+z/\Delta_i)=1+z\prod_{j\ne i}
+       \left(1+\frac{z}{\Delta_i(x_i-x_j)}\right)
+\]
+reduces to $1+z$ modulo $T^{-1}$. The simple root lifts uniquely, giving
+a root $\beta_i$ with $\deg(\beta_i-x_i)=-S_i$. For $i\ne j$ we have
+$\deg(\beta_i-x_j)=\deg(\beta_i-\beta_j)=w_{ij}$. These are all the
+roots and they are distinct.
+
+If $f$ has a nonconstant proper monic factor over $\kk$, both the factor
+and the monic quotient have coefficients in $K[T]$ by Gauss's lemma.
+Choose a root $\beta_s$ outside the factor. Evaluating the factor at $x_s$
+gives degree $\sum_i w_{is}>0$, summed over its root indices $i$.
+Yet that value divides $f(x_s)=1$. Thus $f$ is irreducible.
+Fix the above embedding of its splitting field $M$ in the Laurent field.
+The group $\Gamma=\operatorname{Gal}(M/\kk)$ acts transitively on the roots.
+The unique extension of $d/dT$ to $M$ agrees with formal differentiation
+and commutes with $\Gamma$.
+
+Let $e_i$ be the coordinate vectors and let $\LL$ be the weighted graph
+Laplacian, $(\LL z)_i=\sum_jw_{ij}(z_i-z_j)$.
+\begin{lemma}\label{lem:unit}
+For a root $\beta$ every unit in $R=K[T,\beta]$ is of the form
+$\lambda\prod_j(\beta-x_j)^{m_j}$, with $\lambda\in K^\times$ and
+$m_j\in\ZZ$. The exponents are unique up to a common integral shift.
+\end{lemma}
+\begin{proof}
+The factors $\beta-x_j$ are units since their product is $-1$.
+Their vectors of conjugate degrees are the columns of $-\LL$.
+The norm of a unit lies in $K^\times$, so its degree vector has sum zero.
+Since all off-diagonal weights are positive, $\ker\LL=\mathbb R\one$
+over the reals. Write the vector as $-\LL z$ with $z_n=0$.
+
+Choose integral $m$ with $m_n=0$ minimizing
+$(z-m)^{\mathsf t}\LL(z-m)$. The pinned form is positive definite.
+After division by $\prod_j(\beta-x_j)^{m_j}$ the resulting unit has
+vector $v=-\LL(z-m)$. Compare with the two shifts of $m$ by
+$\pm\one_J$, subtracting a constant vector to restore the last
+coordinate if needed. This gives, for each nonempty proper $J$,
+\[
+ \left|\sum_{i\in J}v_i\right|
+ \le \tfrac12\sum_{i\in J,j\notin J}w_{ij}.
+\]
+We can choose a set $J$ of any prescribed size from $2$ to $d$ such that
+$v_i<\sum_{j\in J}w_{ij}$ for each $i\in J$. Start with one negative
+coordinate, or with two vertices if $v=0$. If no outside vertex could
+be added, the sum of $v_i$ outside would be at least the full positive
+cut weight, contradicting the bound for $J^c$. The old strict inequalities
+persist on enlarging $J$.
+
+Write the reduced unit as $g(\beta)$ for $g\in K[T][z]$ of $z$-degree
+$t<d$. If $t>0$, take $|J|=t+1$ and interpolate to obtain
+\[
+ [z^t]g=\sum_{i\in J}\frac{g(\beta_i)}
+                 {\prod_{j\in J\setminus\{i\}}(\beta_i-\beta_j)}.
+\]
+Each summand has negative degree, impossible for the nonzero polynomial
+on the left. If $t=0$ the norm forces a scalar. Uniqueness follows from
+$\ker\LL=\mathbb R\one$, and a common shift changes only the scalar.
+\end{proof}
+
+For a solution put $\eta_i=X-\beta_iY$. Homogenizing $f$ gives $\prod_i\eta_i=1$.
+Multiplication by $X-\beta Y$ on the free $K[T]$-module $R$ has determinant
+one, so its adjugate gives the inverse in $R$.
+
+Suppose now $L=\deg Y>0$. The differences $\eta_i-\eta_j$ have positive
+degree $L+w_{ij}$. At most one $\eta_i$ can have nonpositive degree,
+and the zero sum of the degrees forces exactly one negative degree.
+Call its index the mark $r$ and put $t_i=w_{ir}$. Then
+\[
+ \deg\eta_i=L+t_i\quad(i\ne r),\qquad \deg\eta_r=-nL-S_r .
+\]
+By Lemma~\ref{lem:unit} and the columns of conjugate degrees,
+\begin{equation}\label{eq:units}
+ \eta_i=\lambda\prod_j(\beta_i-x_j)^{m_j},\qquad
+ \LL(m-e_r)=L(d e_r-\one).
+\end{equation}
+For $1\le i\le n$ put $C_i=S_i+h_i$ and $v_i=\sum_{j<i} e_j-i e_i$.
+In $\LL v_i$ the entries with index less than $i$ equal $C_i$, the entry
+at $i$ equals $-iC_i$ and the rest vanish. Therefore
+\begin{equation}\label{eq:mode}
+ C_i v_i^{\mathsf t}(m-e_r)=dL v_i(r),\qquad
+ C_i=(i+1)h_i+\sum_{j>i}h_j .
+\end{equation}
+These degree identities are over the integers. In particular
+$C_i-C_{i-1}=i(h_i-h_{i-1})>0$ for $i\ge2$.
+
+\section{Using only the nondegenerate triples}
+
+For any solution with $Y\ne0$ the points $u_i=1/\eta_i$ are distinct.
+A triple $I=\{i,j,k\}$ is \emph{degenerate} when
+\[
+ \left(\frac{u_i-u_j}{u_i-u_k}\right)'=0 .
+\]
+The kernel of differentiation on $M$ is $M^p$. Indeed, perfection of
+$K$ gives $[M^p:K(T^p)]=[M:\kk]$ and hence $[M:M^p]=p$.
+The kernel contains $M^p$ and excludes $T$. This reasoning also applies
+in each intermediate field. Thus degeneracy means collinearity in the
+affine space underlying the $M^p$-vector space $M$. In particular the
+condition is symmetric. The collection $\UU$ of nondegenerate unordered
+triples is $\Gamma$-invariant.
+
+\begin{lemma}\label{lem:bound}
+Assume $L>0$ and $\UU\ne\varnothing$. For an ordered listing of $I$ put
+$A_i=(\beta_j-\beta_k)\eta_i$, with $A_j,A_k$ defined cyclically,
+and $H_I=\max_{\ell\in I}\deg A_\ell$. Under uniform sampling from $\UU$,
+\begin{equation}\label{eq:bound}
+ L+1\le\frac{6D}{d}-\EE_{\UU}(H_I-L).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:rough}
+ L+1\le\frac{3D+(3d-6)S_r}{d}\le (6-9/d)S_r .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $A_i+A_j+A_k=0$ and
+\[
+ \frac{u_i-u_j}{u_i-u_k}
+ =\frac{(\beta_i-\beta_j)\eta_k}{(\beta_i-\beta_k)\eta_j}
+ =-\frac{A_k}{A_j},\qquad
+ \left(-\frac{A_k}{A_j}\right)'=\frac{A_i'A_j-A_iA_j'}{A_j^2}.
+\]
+The Wronskian $W_I=A_i'A_j-A_i A_j'$ changes at most by sign under
+permutations of the indices. It is nonzero exactly on $\UU$. Define
+\[
+ V_I=\prod_{\substack{a<b\\\{a,b\}\cap I\ne\varnothing}}(\beta_a-\beta_b),
+ \qquad U_I=\frac{V_IW_I}{\eta_i\eta_j\eta_k}.
+\]
+In the expansion of $W_I$ each term contains at most one root derivative.
+For $\ell\in I$ its possible denominator in
+\[
+ \beta_\ell'=-\frac{f_T(\beta_\ell)}
+                   {\prod_{b\ne\ell}(\beta_\ell-\beta_b)}
+\]
+divides $V_I$ up to sign. The factors $\eta_\ell^{-1}$ are integral.
+Consequently $\prod_{I\in\UU}U_I^2$ is integral, nonzero and fixed by $\Gamma$.
+It lies in $\kk$ and hence in the integrally closed ring $K[T]$.
+
+Let $w(I)=\sum_{\{a,b\}\subset I}w_{ab}$. Then
+\[
+ \deg V_I=\sum_{\ell\in I}S_\ell-w(I),\qquad
+ \sum_{\ell\in I}\deg A_\ell=w(I)+\sum_{\ell\in I}\deg\eta_\ell .
+\]
+Write $W_I$ using the two terms left after omitting one of maximal
+degree. Since $\deg b'\le\deg b-1$ for nonzero Laurent series $b$,
+\[
+ \deg U_I\le\sum_{\ell\in I}S_\ell-H_I-1 .
+\]
+The product has nonnegative degree. Every point occurs with probability
+$3/d$ by transitivity on points, so the mean of $\sum_{\ell\in I}S_\ell$
+is $6D/d$. This gives \eqref{eq:bound}. Only the point marginals enter this
+average. The chosen place at infinity need not be $\Gamma$-invariant.
+
+For a triple containing $r$, the two unmarked terms have common degree
+$L+t_i+t_j$ for the two other indices $i,j$. The marked term has smaller
+degree. For a triple avoiding $r$, consider the term indexed by a largest
+$t_i$. In either case $H_I-L\ge\max_{i\in I}t_i$. For three nonnegative
+numbers their maximum is at least their sum minus the sum of the three
+pairwise minima. Each pair occurs with probability at most $3/d$.
+Also $w_{ij}\le\max(t_i,t_j)$, so
+\[
+ \sum_{i<j}\min(t_i,t_j)\le(d-1)S_r-D,\qquad
+ \EE_{\UU}(H_I-L)\ge\frac3d\bigl(D-(d-2)S_r\bigr).
+\]
+Use \eqref{eq:bound} and $D\le(d-1)S\le(d-1)S_r$ to obtain
+\eqref{eq:rough}.
+\end{proof}
+
+\section{The possible marks}
+
+Throughout this section suppose $L>0$ and $\UU\ne\varnothing$.
+
+\begin{lemma}\label{lem:high}
+If $r\ge2$, normalize $m_0=0$ and write $c=m-e_r$. Then $c_j=0$ for $j<r$
+and $a=c_r=dL/C_r$ is a positive integer less than $6d-9$ divisible by $p$.
+\end{lemma}
+\begin{proof}
+The entries up to $r$ follow successively from \eqref{eq:mode}. The
+upper bound follows from \eqref{eq:rough} and $C_r>S_r$. Put
+\[
+ Z=X-x_rY,\qquad F_i=\frac{\eta_i}{\beta_i-x_r}=-Y+\frac{Z}{\beta_i-x_r}.
+\]
+The two summands of $Z=\eta_r+(\beta_r-x_r)Y$ have unequal degrees,
+so $Z\ne0$ and $\deg Z=L-S_r$. For $i<r$ we have $\deg F_i=L$.
+Subtracting $F_0$ from $F_i$ gives, for $1\le i<r$,
+\[
+ \deg(F_i/F_0-1)=h_i-S_r-2h_r,\qquad
+ \frac{F_i}{F_0}=
+ \prod_{j\ge r}\left(1+\frac{\beta_i-\beta_0}{\beta_0-x_j}\right)^{c_j}.
+\]
+If $p\nmid a$, the unique highest correction on the right for $i=1$
+comes from the linear term at $r$. Its degree is $h_1-h_r$ and its
+coefficient is $-a\,\lc(x_1)/\lc(x_r)\ne0$. This contradicts the degree
+just computed. The expansion is valid also for integral negative
+exponents, since each fraction added to one has negative degree.
+\end{proof}
+
+\begin{lemma}\label{lem:low}
+If $L>0$ and $\UU\ne\varnothing$, neither $r=0$ nor $r=1$ is
+possible in any positive characteristic.
+\end{lemma}
+\begin{proof}
+For $r=1$ replace $X$ by $X-x_1Y$ and the centres by
+$0,-x_1,x_2-x_1,\ldots,x_n-x_1$. The roots translate by $-x_1$ and
+exchange their first two labels. The strict degrees persist and the
+$\eta_i$ are only permuted. Thus $L$ is unchanged, $\UU$ remains
+nonempty and we may take $r=0$.
+
+Normalize $m_1=0$ and set $e=m_0-1$, $b_j=m_j$ for $j\ge1$. By
+\eqref{eq:mode},
+\[
+ E_i=\frac{dL}{C_i}=e+\sum_{j=1}^{i-1}b_j-i b_i,\qquad
+ E_{i-1}-E_i=i(b_i-b_{i-1})>0\quad(i\ge2).
+\]
+In particular $e=E_1>0$ and $b_i\ge i-1$. The identity for $E_1$ and
+the row of \eqref{eq:units} indexed by $1$ give
+\[
+ L=\frac ed\left(2h_1+\sum_{j=2}^n h_j\right)
+   =e h_1+\sum_{j=2}^n b_jh_j .
+\]
+Let $t=b_n$. Then $E_n=L/h_n>t$. Since $b_j\le t-(n-j)$ for $j<n$,
+\[
+ e>dt-\sum_{j=2}^{n-1}b_j
+ \ge3t+\frac{(d-3)(d-2)}2\ge\frac{d^2+d-6}2.
+\]
+By integrality $e\ge A=(d^2+d-4)/2$. Weighting the two expressions
+for $L$ by $3/14$ and $11/14$, respectively, gives $L\ge\sum_{j=1}^n\ell_j h_j$,
+where
+\[
+ \ell_1=\frac{(11d+6)A}{14d},\qquad
+ \ell_j=\frac{3A}{14d}+\frac{11(j-1)}{14}\quad(j\ge2).
+\]
+For $d\ge8$, we have $\ell_1>6/d$ and, with $v=d-8$,
+\[
+ 28d(\ell_j-6j/d)=3v^2+73v+44+(22v+8)(j-2)>0\quad(j\ge2).
+\]
+Thus $L>6D/d$, contradicting \eqref{eq:bound}.
+
+Let $d=7$. The action of $\Gamma$ is semilinear over $M^p$, so it takes
+affine lines to affine lines. Any line containing $b\ge3$ of the points
+$u_i$ has a distinct conjugate. Otherwise point transitivity would put
+all seven points on it. Two different lines share at most one point,
+hence $2b-1\le7$. For each pair at most two of the five remaining
+points can give degeneracy. Counting by pairs, with each triple counted
+three times, gives $|\UU|\ge(3/5)\binom73=21$.
+
+On $I=\{i,j,k\}$ with $i<j<k$, the value $H_I-L$ is $h_j+h_k$.
+This follows by comparing the three terms, also when $i=0$.
+The mean sum of the three heights on $\UU$ is $3S/7$. The minimum is
+nonnegative, and $\binom{6-i}{2}$ triples in the entire set have least
+index $i$. Thus its conditional mean is at most
+$\sum_{i=1}^6\binom{6-i}{2}h_i/21$. It follows from \eqref{eq:bound} that
+\[
+ L+1\le\sum_{j=1}^6 v_j^*h_j,\qquad
+ v_j^*=\frac{6j-3}{7}+\frac1{21}\binom{6-j}{2}.
+\]
+But $\ell_1=1079/49>19/21=v_1^*$ and
+$294(\ell_j-v_j^*)=3+7(j-2)(6-j)>0$ for $2\le j\le6$.
+This is the final contradiction.
+\end{proof}
+
+\section{Complete degeneracy and descent}
+
+\begin{proposition}\label{prop:descent}
+Under the strict degree hypotheses with $d\ge7$ and $p\nmid d$, let
+$(X,Y)$ solve \eqref{eq:main} with $Y\ne0$. If every triple is degenerate,
+then $x_i'=0$ for every $i$ and $X'=Y'=0$.
+\end{proposition}
+\begin{proof}
+Logarithmic derivatives of differences $u_i-u_j$ agree for pairs with
+a common endpoint. Any two pairs can be connected through such pairs.
+Hence $u_i'=\alpha u_i+\gamma$ with common $\alpha,\gamma\in M$.
+Two distinct points determine them uniquely, so both are fixed by $\Gamma$.
+Differentiating $u_i=(X-\beta_iY)^{-1}$ gives $\beta_i'=Q(\beta_i)$ with
+\[
+ Q(z)=\frac{X'-zY'+\alpha(X-zY)+\gamma(X-zY)^2}{Y}
+     =A+Bz+Cz^2\in\kk[z].
+\]
+
+The polynomial $f_T+Q f_z$ vanishes at all the distinct roots of $f$.
+Comparison at $z^{d+1}$ and $z^d$ yields
+\[
+ f_T+Q f_z=H f,\qquad H(z)=dB+C\left(dz+\sum_jx_j\right).
+\]
+Since $f(x_i)=1$, $f_T(x_i)=-x_i'\Delta_i$ and $f_z(x_i)=\Delta_i$,
+\begin{equation}\label{eq:centres}
+ (Q(x_i)-x_i')\Delta_i=H(x_i).
+\end{equation}
+For $i=1,n$ the two slopes
+\[
+ \frac{\beta_i'-\beta_0'}{\beta_i-\beta_0}=B+C(\beta_i+\beta_0)
+\]
+have degree at most $-1$. Subtract and divide by $\beta_n-\beta_1$
+to obtain $\deg C\le-h_n-1$, then $\deg B\le-1$. Thus $\deg H(x_i)\le-1$
+and \eqref{eq:centres} gives
+$\deg(Q(x_i)-x_i')\le-S_i-1$. In particular $\deg A\le-S-1$.
+
+Choose $Q_*(z)=B_*z+C_*z^2$ with $Q_*(x_i)=x_i'$ for $i=1,2$.
+A common denominator is $x_1x_2(x_2-x_1)$. Put $V=Q-Q_*$.
+The values $(V(x_i)-A)/x_i$ for $i=1,2$ have degrees at most
+$-S-1-h_i$. Their difference is $(C-C_*)(x_2-x_1)$ up to sign, so
+\[
+ \deg(C-C_*)\le-S-1-h_1-h_2,\qquad
+ \deg(B-B_*)\le-S-1-h_1.
+\]
+For $2\le i<n$ this bounds $\deg(Q_*(x_i)-x_i')$ by
+$2h_i-S-1-h_1-h_2$. Multiplication by the common denominator gives
+a polynomial of degree at most $2h_i-S+h_2-1<0$, since
+$S\ge h_2+h_{n-1}+h_n>h_2+2h_{n-1}$. We have proved
+$Q_*(x_i)=x_i'$ for every $i<n$, including $0$ and $1$ by construction.
+The last centre is not needed in this step.
+
+Suppose $H\ne0$ and put $m=\max(\deg H(0),\deg H(x_1))$.
+This number is finite because $H$ has degree at most one in $z$.
+Linear interpolation gives $\deg H(x_i)\le m+h_i-h_1$ for $i\ge1$.
+For $i=3,4,5$ we have $i<n$ and
+\[
+ S_i-S=\sum_{j=1}^{i-1}(h_i-h_j)>h_i-h_1.
+\]
+Hence $\deg V(x_i)=\deg(H(x_i)/\Delta_i)<m-S$ at these three centres.
+Interpolate $V$ there and evaluate at $x_a$ for $a=0,1$.
+Each factor $(x_a-x_k)/(x_i-x_k)$ of a Lagrange multiplier has degree
+$h_k-\max(h_i,h_k)\le0$ for distinct $i,k\in\{3,4,5\}$.
+Both values $V(0),V(x_1)$ therefore have degree strictly below $m-S$.
+Their maximum degree is exactly $m-S$ by \eqref{eq:centres} and
+$S_0=S_1=S$, a contradiction.
+
+Thus $H=0$. Since $p\nmid d$, first $C=0$, then $B=0$.
+Equation~\eqref{eq:centres} at zero gives $A=0$ and at all centres
+gives $x_i'=0$. Finally $Q(X/Y)=(X/Y)'=0$. Equation~\eqref{eq:main}
+gives coprimality, so for $X\ne0$ we get $X\mid X'$ and $Y\mid Y'$.
+The degree drop forces $X'=Y'=0$. If $X=0$ then $Y^d=1$ directly.
+\end{proof}
+
+\begin{remark}\label{rem:boundary}
+The implication of Proposition~\ref{prop:descent} can fail for $p\mid d$.
+Take $x_i=T^{1+(i-1)p}$ for $1\le i\le n$ and $x_0=0$.
+Then $x_i'=x_i/T$, so $f_T+(z/T)f_z=(d/T)P=0$.
+By separability $\beta_i'=\beta_i/T$. For the solution $(X,Y)=(0,1)$
+we obtain $u_i'=-u_i/T$, so every triple degenerates although $x_1'=1$.
+This example concerns the descent assertion for $Y\ne0$.
+The solution itself belongs to the displayed list in Theorem~\ref{thm:main}.
+\end{remark}
+
+\paragraph{Reduction to high marks and the large-characteristic case.}
+The listed pairs solve the equation. For $Y=0$ we must have $X^d=1$.
+If $Y$ is a nonzero constant, a nonzero constant product in
+\eqref{eq:main} would force all factors to be constant, contradicting
+the positive degree of $x_1Y$. Thus one factor vanishes and $Y^d=1$.
+
+Assume $p\nmid d$. If a solution with $L>0$ exists, fix $K,d$
+and choose one with
+minimal positive $L$ among all strict chains. If $\UU$ is empty,
+Proposition~\ref{prop:descent} gives zero derivatives of the centres
+and both components. Since $K$ is perfect these are $p$-th powers
+in $K[T]$. Taking their $p$-th roots preserves \eqref{eq:main} by
+injectivity of Frobenius and keeps the chain strict. The new degree
+$L/p$ contradicts minimality. If $\UU$ is nonempty, Lemma~\ref{lem:low}
+forces $r\ge2$. For $p\ge6d-8$ this already contradicts
+Lemma~\ref{lem:high}, since $0<a<6d-9<p$ and $p\mid a$.
+We now treat all the remaining high marks.
+
+\section{The first surviving corrections}
+
+Assume $p\nmid d$, $L>0$, $\UU\ne\varnothing$ and $r\ge2$.
+With $m_0=0$ and $c=m-e_r$, Lemma~\ref{lem:high} and
+\eqref{eq:units} give
+\begin{equation}\label{eq:unit}
+ \eta_i=\lambda(\beta_i-x_r)\prod_j(\beta_i-x_j)^{c_j},\quad
+ \LL c=L(d e_r-\one),\quad
+ c_j=0\ (j<r),\quad c_r=a=\frac{dL}{C_r}<6d-9.
+\end{equation}
+All degree comparisons and the triple bound \eqref{eq:bound}
+precede the large-characteristic shortcut.
+
+Set $b_r=0$ as an auxiliary value, keeping $c_r=a$. For $i>r$ let
+$b_i=c_i$ and $q_i=b_i-b_{i-1}$. For $i\ge r$ write $E_i=dL/C_i$
+and $z_i=h_i/L$. Taking the scalar product of \eqref{eq:unit} with
+$\sum_{j<i}e_j-i e_i$, an eigenvector of $\LL$ of eigenvalue $C_i$,
+gives
+\[
+ E_r=a,\qquad E_i=a+\sum_{r<j<i}b_j-i b_i=E_{i-1}-i q_i\quad(i>r).
+\]
+At the first step this reads $E_{r+1}=a-(r+1)b_{r+1}$ when
+$r<n$, since $q_{r+1}=b_{r+1}$. Each $q_i$ is a positive integer
+since the $C_i$ increase strictly.
+Row zero yields $L=a h_r+\sum_{j>r} b_j h_j$. Consequently
+$E_n=L/h_n>b_n=\sum_{i>r}q_i$, so
+\begin{equation}\label{eq:cost}
+ \sum_{i=r+1}^n(i+1)q_i<a\le6d-10 .
+\end{equation}
+The normalized heights follow exactly from
+$C_i-C_{i-1}=i(h_i-h_{i-1})$,
+\begin{equation}\label{eq:back}
+ z_n=1/E_n,\qquad
+ z_{i-1}=z_i-\frac{d q_i}{E_{i-1}E_i}\quad(i>r).
+\end{equation}
+These relations hold over the rationals. They are the high-mark
+version of the backward recurrence in \cite[Section~4.2, (4.1)]{C}.
+
+\begin{lemma}\label{lem:ties}
+We have $d\ge2r$ and $p^{r-1}\mid a$. In particular $r+1\le n$,
+and the jump $q_{r+1}$ satisfies $p^{r-2}\mid q_{r+1}$.
+\end{lemma}
+\begin{proof}
+Set $Z=X-x_rY$. The unequal degrees of the two terms in
+$Z=\eta_r+(\beta_r-x_r)Y$ give $\deg Z=L-S_r$, so $Z\ne0$. Put
+\[
+ F_i=\eta_i/(\beta_i-x_r)=-Y+Z/(\beta_i-x_r).
+\]
+If all $c_j$ were divisible by $p$, every $F_i$ would lie in $M^p$
+by \eqref{eq:unit} and the perfection of $K$. Then
+$u_i=1/Z+(Y/Z)F_i^{-1}$ would put all points on one affine line
+over $M^p$, contradicting $\UU\ne\varnothing$.
+In particular $r=n$ is already impossible, since in that case
+the only possibly nonzero exponent of $c$ is $a$, divisible by $p$
+by Lemma~\ref{lem:high}.
+
+For $1\le i<r$ we have $\deg F_i=\deg F_0=L$. Subtracting gives
+\begin{align}
+ \deg(F_i/F_0-1)&=h_i-S_r-2h_r,\label{eq:exact}\\
+ F_i/F_0&=\prod_{j\ge r}
+ \left(1+\frac{\beta_i-\beta_0}{\beta_0-x_j}\right)^{c_j}.\label{eq:prod}
+\end{align}
+For $j\ge r$ put $\mu_j=p^{\nu_p(c_j)}$ with $\nu_p$ the ordinary
+$p$-adic valuation of a positive integer. By Frobenius the first
+correction in factor $j$ has degree $-\mu_j(h_j-h_i)$, since
+$c_j/\mu_j$ is nonzero in $K$. At least one $\mu_j$ equals one. For that
+index $h_j-h_i<S_r+2h_r-h_i$. Thus a unique smallest loss in
+\eqref{eq:prod} would contradict \eqref{eq:exact}. Products of two
+corrections have strictly larger loss than the minimum.
+
+For $0<x<h_r$ put $\ell_j(x)=\mu_j(h_j-x)$, $j\ge r$.
+At each $x=h_i$, $1\le i<r$, at least two lines attain the
+minimum. If $k<j$ and $\mu_k\le\mu_j$, then $\ell_k<\ell_j$
+throughout this interval. Thus every minimizing index after $r$
+sets a new strict minimum in the list $\mu_r,\ldots,\mu_n$.
+
+Let $A_i$ be the set of $\mu_j$ for minimizers at $h_i$.
+These values are distinct for distinct minimizing lines.
+If $j,k$ minimize at $x,y$ respectively with $x<y$, adding
+$\ell_j(x)\le\ell_k(x)$ and $\ell_k(y)\le\ell_j(y)$ gives
+$(\mu_k-\mu_j)(y-x)\ge0$. Hence
+\[
+  \min A_i<\max A_i\quad(1\le i<r),\qquad
+  \max A_i\le\min A_{i+1}\quad(1\le i<r-1).
+\]
+Thus each further tie contributes at least one larger value.
+In total we need at least $r$ distinct values.
+There are $d-r$ indices, and the successive strict minima starting
+with $\mu_r$ are decreasing powers of $p$. Thus $d\ge2r$ and
+$\mu_r\ge p^{r-1}$. If $\mu_{r+1}<\mu_r$, at least $r-1$ such
+minima remain starting with $\mu_{r+1}$, so $\mu_{r+1}\ge p^{r-2}$.
+The same bound holds if $\mu_{r+1}\ge\mu_r$.
+Since $c_{r+1}=q_{r+1}$, this proves the lemma.
+\end{proof}
+
+\section{Marks at least three}
+
+By \eqref{eq:cost} and Lemma~\ref{lem:ties},
+\begin{equation}\label{eq:basic}
+ \frac{d(d+1)-(r+1)(r+2)}2+1+(r+2)(p^{r-2}-1)\le6d-10 .
+\end{equation}
+For $r\ge4$ the left side minus the right side increases with $d\ge2r$.
+At $d=2r$ and $p=2$ this difference is
+\[
+ (3r^2-25r+20)/2+(r+2)(2^{r-2}-1),
+\]
+which equals $2$ at $r=4$ and increases thereafter. This excludes $r\ge4$.
+
+For $r=3$ the lower bound for $a$ is $d(d+1)/2-9+5(p-1)$.
+It exceeds $6d-10$ for $d\ge10$. For $d=7,8,9$ use $p\nmid d$ and
+$p^2\mid a$. A prime at least 5 costs too much, and for $p=3$ the
+possible intervals $[29,32]$ and $[37,38]$ contain no multiple of 9.
+Thus $p=2$, with $a=24,28,32$ for $d=7$ or $a=44$ for $d=9$.
+With $q_4=2$ and all later jumps one, the largest unused amounts
+in \eqref{eq:cost} are $8$ and $3$ for $d=7$ and $9$, respectively.
+Increasing the even integer $q_4$ by two costs $10$, so $q_4=2$.
+The only possible successive minima of the $\mu_j$ are
+$\mu_3,2,1$. The two distinct ties require all three. If $k$ is
+the first index with $c_k$ odd, the lines of slopes $-2$ and $-1$
+tie at $h_1$, whence $0<2z_4-z_k=z_1<z_3$.
+The following table lists every allowed jump sequence from
+\eqref{eq:cost}, with values computed by \eqref{eq:back}.
+\[
+\begin{array}{ccccc}
+\toprule
+ d&a&(q_4,\ldots,q_n)&z_3&2z_4-z_k\\
+\midrule
+ 7&24&(2,1,1)&-37/10560&-3/440\\
+ 7&28&(2,1,1)&59/5400&17/1350\\
+ 7&32&(2,1,1)&1423/94848&53/2964\\
+ 7&32&(2,1,2)&205/51072&11/1596\\
+ 7&32&(2,2,1)&1/384&-1/12\\
+ 9&44&(2,1,1,1,1)&-71/68200&7/3100\\
+\bottomrule
+\end{array}
+\]
+Every row violates the required inequalities.
+
+\section{Mark two}
+
+For $r=2$, \eqref{eq:cost} gives
+$d(d+1)/2-5\le a\le6d-10$, so $7\le d\le10$. Now $H_I-L$ is the
+sum of the two largest $t_i$ on $I$. If $2\in I$, the two unmarked
+terms give this sum. Otherwise write $I=\{i,j,k\}$ with $i<j<k$.
+Then $k>2$, so $t_k=h_k$ and the term indexed by $j$ attains the
+maximum $L+t_j+t_k$ because the $i$ term is at most this large
+as $t_i\le t_j$, and $w_{ij}\le t_j$ bounds the $k$ term. Thus
+$H_I-L\ge(2/3)\sum_{i\in I}t_i$. By \eqref{eq:bound} and the point
+marginals, $6D-2S_2>dL$. Replacing $h_1$ by $h_2$ increases $D$
+and leaves $S_2$ unchanged. The necessary tests are
+\[
+ z_2>0,\qquad R=14z_2+\sum_{j=3}^n(6j-2)z_j-d>0 .
+\]
+
+For fixed jumps set $E_j=a-\sum_{k=3}^j kq_k$. Since
+$q_j/(E_{j-1}E_j)=(1/E_j-1/E_{j-1})/j$, telescoping \eqref{eq:back}
+gives
+\[
+ \frac{z_i}{d}=\frac1{(i+1)E_i}-
+ \sum_{j=i+1}^n\frac1{j(j+1)E_j}\quad(i\ge2).
+\]
+Thus $A(a)$ and $B(a)$ below must both be positive.
+\begin{align*}
+ A(a)&=\frac{a z_2}{d}=\frac13-\sum_{j=3}^n\frac{a}{j(j+1)E_j},\\
+ B(a)&=\frac Rd=\frac{14}{3a}-1+
+ \sum_{j=3}^n\left(3-\frac2{j(j+1)}\right)\frac1{E_j}.
+\end{align*}
+For the second identity the sum of the weights preceding index $j\ge3$
+is $14+\sum_{i=3}^{j-1}(6i-2)=3j^2-5j+2$.
+All $E_j$ are positive on the allowed interval. Each $a/E_j$ for $j\ge3$
+decreases with $a$, so $A$ increases and $B$ decreases.
+
+Start with $q_i=1$ for $3\le i\le n$. The column $J$ in the table
+records the multiset of indices of extra unit increments. Each index
+$i$ costs $i+1$. Thus $a_{\min}=d(d+1)/2-5+\sum_{i\in J}(i+1)$,
+and $a_{\max}=6d-10$. The extra budgets for $d=7,8,9,10$ are
+$9,7,4,0$, respectively. Only $d=7$ allows two extra increments,
+of costs $4+4$ or $4+5$. Including the empty multiset gives
+$7,5,2,1$ rows, respectively. Summing $a_{\max}-a_{\min}+1$ over
+these rows gives $31+18+6+1=56$ integer cases. A negative $A(b)$
+rules out $a\le b$, and a negative $B(c)$ rules out $a\ge c$.
+The cutoffs need only cover the excluded integers. A dash omits
+an unnecessary test.
+{\small
+\[
+\begin{array}{ccrrrrr}
+\toprule
+ d&J&a_{\min}&b&A(b)&c&B(c)\\
+\midrule
+ 7&\varnothing&23&23&-67/4928&27&-9187/226800\\
+ 7&3&27&29&-167/48944&30&-4369/75600\\
+ 7&4&28&29&-151/11466&30&-1789/215460\\
+ 7&5&29&30&-1361/395577&31&-509/10416\\
+ 7&6&30&-&-&31&-71045/1385328\\
+ 7&3,3&31&32&-117/3059&-&-\\
+ 7&3,4&32&32&-281/5733&-&-\\
+\midrule
+ 8&\varnothing&31&33&-19/87360&34&-1903/113832\\
+ 8&3&35&38&-8437/875840&-&-\\
+ 8&4&36&38&-2833/166320&-&-\\
+ 8&5&37&38&-1493/62496&-&-\\
+ 8&6&38&38&-11341/394940&-&-\\
+\midrule
+ 9&\varnothing&40&43&-1237/223200&44&-34133071/296761608\\
+ 9&3&44&44&-3070283/62047008&-&-\\
+ 10&\varnothing&50&50&-846615/20889056&-&-\\
+\bottomrule
+\end{array}
+\]}
+
+Only $d=7$ remains, with $a=24,25,26$ for $J=\varnothing$ and $a=30$
+for $J=\{6\}$. These two tests use only rational heights and
+apply to every allowed prime. In each case $c_3=1$, so $\mu_3=1$
+and line 3 is strictly below every later line on $(0,h_2)$.
+Only lines 2 and 3 can tie for the minimum. Their crossing is
+positive precisely when $p^{\nu_p(a)}>h_3/h_2$. Indeed, equality
+of the two losses forces
+$h_1=(\mu_2 h_2-h_3)/(\mu_2-1)$ with $\mu_2=p^{\nu_p(a)}>1$.
+Using \eqref{eq:back} and $p\mid a$ we obtain
+\[
+\begin{array}{c|cccc}
+ a&24&25&26&30\\ \hline
+ h_3/h_2&19/2&16525/5059&1833/769&165/4\\
+ \text{possible }p&\text{none}&5&13&\text{none}
+\end{array}
+\]
+Both remaining rows have $c=(0,0,a,1,2,3,4)$. In the same order their
+$(z_2,z_3,z_4)$ are
+\[
+ \frac{(5059,16525,32450)}{900900},\qquad
+ \frac{(769,1833,3289)}{90896}.
+\]
+In particular
+\begin{equation}\label{eq:gaps}
+ h_3>2h_2,\qquad h_4>h_3+h_2 .
+\end{equation}
+
+\section{The two exceptional leading systems}
+
+Fix $(p,a)=(5,25)$ or $(13,26)$. We use ordinary logarithmic
+derivatives $b'/b$ of nonzero functions. All series estimates use
+$O(T^e)$ to mean degree at most $e$. For $i\ne2$, eliminate the factor
+at the nearest centre using $\prod_j(\beta_i-x_j)=-1$. We have
+\[
+ F_i=\lambda(-1)^{c_i}\prod_{j\ne i}(\beta_i-x_j)^{c_j-c_i},
+ \qquad \frac{F_i}{-Y}=1+O(T^{-S_2-t_i}).
+\]
+The second equality follows from $F_i=-Y+Z/(\beta_i-x_2)$ and
+$\deg Z=L-S_2$. For $j\ne i$,
+\[
+ \frac{\beta_i-x_j}{x_i-x_j}=1+O(T^{-S_i-w_{ij}}).
+\]
+The logarithmic derivative of $1+O(T^{-k})$ for $k>0$ has degree at
+most $-k-1$. As $S_i\ge S$, it follows that
+\begin{equation}\label{eq:log}
+ \Lambda_i:=\sum_{j\ne i}(c_j-c_i)\frac{x_i'-x_j'}{x_i-x_j}
+   =\frac{Y'}{Y}+O(T^{-S-1})\qquad(i\ne2).
+\end{equation}
+
+Put $g_i=x_i'/x_i$ for $1\le i\le6$. Each nonzero $g_i$ has degree
+between $-h_i$ and $-1$. If some $g_i$ is nonzero, define
+\[
+ N=\max(\deg g_1,\deg g_3,\deg g_4,\deg g_5,\deg g_6,\deg g_2+h_2-h_3).
+\]
+Then $N\ge-h_6$, even if only $g_2$ is nonzero, since in that
+case $N\ge-h_3$. Let $v_i=[T^N]g_i$ for $i=1,3,4,5,6$.
+Since $c_2$ vanishes in $K$,
+\begin{equation}\label{eq:low}
+ \Lambda_1-\Lambda_0
+   =\sum_{j=3}^6 c_j\frac{x_1}{x_j-x_1}(g_j-g_1).
+\end{equation}
+Multiply by $(x_3-x_1)/x_1$ and take the coefficient of $T^N$.
+The error in \eqref{eq:log} after this multiplication has degree
+at most $-S-1+h_3-h_1<-h_6$. The terms with $j>3$ have degree below
+$N$, so $v_3=v_1$.
+
+For $i>j>0$ the slope in \eqref{eq:log} equals
+\[
+ g_i+\frac{x_j}{x_i-x_j}(g_i-g_j).
+\]
+Interchange the indices if $j>i$ and use $g_i$ for $j=0$.
+When comparing $\Lambda_i-\Lambda_0$ for $3\le i\le6$ at degree $N$,
+the only correction that can contribute involves $g_2$ in row $3$.
+Indeed, its degree in row $i$ is at most $\deg g_2+h_2-h_i$.
+Write $\kappa=[T^N]x_2 g_2/(x_3-x_2)$.
+The coefficient of $v_i$ in row $i$ is $\sum_{j<i}c_j-(i+1)c_i$,
+and the coefficient of $v_j$ for $j\ne i$, $3\le j\le6$, is
+$-c_{\min(i,j)}$. Consequently
+\begin{equation}\label{eq:matrix}
+ \begin{pmatrix}
+ -4&-1&-1&-1\\
+ -1&-9&-2&-2\\
+ -1&-2&-15&-3\\
+ -1&-2&-3&-22
+ \end{pmatrix}
+ \begin{pmatrix}v_3\\v_4\\v_5\\v_6\end{pmatrix}
+ +\begin{pmatrix}\kappa\\0\\0\\0\end{pmatrix}=0 .
+\end{equation}
+For example, the $j=2$ term in row $3$ has multiplier
+$c_2-c_3=-1$ in $K$, producing $+\kappa$. This accounts for the
+sign of the correction even if $\deg g_2>N$.
+The determinant is $10584$, with residues $4$ and $2$ modulo $5$ and
+$13$, respectively. If $\kappa=0$, the four displayed coefficients
+vanish, as does $v_1=v_3$. Also $\deg g_2+h_2-h_3<N$, since equality
+would give a nonzero leading coefficient in $\kappa$. This contradicts
+the definition of $N$.
+
+Suppose $\kappa\ne0$. Then $N\le h_2-h_3-1<-h_1$ by \eqref{eq:gaps},
+so $g_1=0$. Apply the same multiplier $(x_3-x_1)/x_1$ in \eqref{eq:low}
+and bound all the remaining terms. This gives
+\[
+ \deg g_3\le\max(-S-1+h_3-h_1,\ N+h_3-h_4)<-h_3 .
+\]
+Indeed $S>2h_3$ and $N+h_3-h_4\le h_2-h_4-1<-h_3$.
+Thus $g_3$ vanishes identically. Knowing only $v_3=0$
+would leave lower terms that the next multiplier could raise to
+degree $N$. We can now multiply \eqref{eq:low} by $(x_4-x_1)/x_1$.
+The error has degree at most $-S-1+h_4-h_1<-h_6$. The terms with
+$j>4$ have degree below $N$, so $2v_4=0$ and $v_4=0$.
+With $v_3=v_4=0$ the last two rows of \eqref{eq:matrix} have determinant
+$321$ in the last two columns, nonzero in both characteristics. They
+give $v_5=v_6=0$, and the first row gives $\kappa=0$, a contradiction.
+This second comparison matters in characteristic $5$, where the first
+diagonal cofactor of the full matrix is $-2765=0$ in $K$.
+For instance the matrix equation alone with $\kappa=1$
+admits $(v_3,v_4,v_5,v_6)=(0,4,3,4)$ in characteristic $5$.
+The additional low-row comparison excludes precisely this possibility
+and its nonzero scalar multiples.
+
+It follows that $x_i'=0$ for every $i$. Separability of $f$ then gives
+$\beta_i'=0$, and \eqref{eq:unit} gives $\eta_i'=0$. This contradicts
+$\UU\ne\varnothing$ and completes the exclusion of high marks.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $p\nmid d$]
+If $Y$ is constant the equation gives the stated list directly.
+Otherwise choose a solution of least positive $\deg Y$ across all strict
+chains for the given $K,d$. The mark argument just proved, together with
+Lemma~\ref{lem:low}, forces complete degeneracy. Since $p\nmid d$,
+Proposition~\ref{prop:descent} gives zero derivatives of all centres, $X$
+and $Y$. Taking $p$-th roots preserves the equation and strictness and
+reduces the positive degree of $Y$, a contradiction.
+\end{proof}
+
+\section{A second check on the two small characteristics}
+
+We give a second elimination starting from the same identities
+\eqref{eq:log} and \eqref{eq:low}. It uses only the two height gaps
+in \eqref{eq:gaps} beyond strict ordering and does not require the
+choice of $N$. Write $\mathcal O=K[[T^{-1}]]$, with reduction meaning
+constant term, and let $M_4$ denote the numerical matrix in
+\eqref{eq:matrix}.
+
+Take the five equations for $\Lambda_i-\Lambda_0$ in the order
+$i=1,3,4,5,6$. Multiply the first by $(x_3-x_1)/x_1$. Treat
+$g_1,g_3,g_4,g_5,g_6$ as unknowns and leave $g_2$ on the right.
+All coefficients of the unknowns belong to $\mathcal O$. The first
+row reduces to $(-1,1,0,0,0)$ by \eqref{eq:low}. In a high row,
+for $i>j>0$ the coefficients in the slope
+$(x_i g_i-x_j g_j)/(x_i-x_j)$ reduce to $1,0$, respectively.
+Subtracting $\Lambda_0$ gives the row of $M_4$ and a zero coefficient
+at $g_1$ after reduction. Thus the determinant reduces to $-10584$,
+a unit in both characteristics. Reduction has been applied only to
+the coefficients. The equations for the unknowns still retain
+their full Laurent series and error bounds.
+
+Before moving $g_2$ to the right, its coefficient is zero
+in the low row and $c_i x_2/(x_i-x_2)$ in a high row. Write
+$B=h_2-h_3-1$. Each term involving $g_2$ has degree at most $B$,
+and the errors have degree at most $-S-1+h_3-h_1<B$ since
+$S>2h_3$.
+The inverse matrix has entries in $\mathcal O$. Therefore
+\[
+                 \deg g_i\le B\qquad(i=1,3,4,5,6).
+\]
+Since $B<-h_1$, we have $g_1=0$.
+
+With $g_1=0$, the first scaled low row gives
+\[
+ \deg g_3\le\max\{-S-1+h_3-h_1,\ B+h_3-h_4\}<-h_3,
+\]
+because $B+h_3-h_4=h_2-h_4-1$ and $h_4>h_3+h_2$.
+Thus $g_3=0$ as well.
+
+Use the unknowns $(g_4,g_5,g_6,w)$, with
+$w=x_2g_2/(x_3-x_2)=x_2'/(x_3-x_2)$. Return to the original
+low row \eqref{eq:low} and multiply it by $(x_4-x_1)/x_1$.
+Follow this row with the unscaled rows
+$\Lambda_i-\Lambda_0$ for $i=3,5,6$. In the low row the coefficient
+of $g_j$ for $j\ge4$ is $c_j(x_4-x_1)/(x_j-x_1)$. In the high rows
+the coefficient of $w$ is $c_i(x_3-x_2)/(x_i-x_2)$. It equals $1$
+in row $3$ and has strictly negative degree in rows $5$ and $6$.
+All entries belong to $\mathcal O$, and the reduction is
+\[
+ \begin{pmatrix}
+    2&0&0&0\\
+   -1&-1&-1&1\\
+   -2&-15&-3&0\\
+   -2&-3&-22&0
+ \end{pmatrix}.
+\]
+Its determinant is $2\cdot321=642$, nonzero modulo both $5$ and
+$13$. The four errors have degree at most
+$-S-1+h_4-h_1<-h_6$ since $S$ includes both $h_4$ and $h_6$.
+The inverse over $\mathcal O$ preserves this bound. A nonzero
+$g_j$ has degree at least $-h_j$ and a nonzero $w$ at least $-h_3$.
+Hence all four unknowns vanish, which also gives $g_2=0$.
+As in the first proof this contradicts $\UU\ne\varnothing$.
+
+\section{The first change of variables when the characteristic divides the degree}
+\label{sec:scale}
+
+Let $p\mid d$. Suppose there is a solution with $L>0$ and minimize
+$L$ over all strict chains for the given $K,d$. By the translation
+in Lemma~\ref{lem:low} we may suppose $r\ne1$. All $X-x_iY$ are nonzero.
+Take the largest power $q$ of $p$ dividing $d$ for which
+\[
+ x_i=D_0 u_i^q,\qquad D_0,u_i\in K[T],\quad u_0=0,
+\]
+where $D_0$ is monic with all zero multiplicities less than $q$.
+Equivalently, at every finite point the orders of the nonzero
+$x_i$ must agree modulo $q$. The common least nonnegative residues
+give the orders of $D_0$, and constants have $q$th roots in $K$.
+Initially $q=1$ is allowed. Here $u_i$ denote the new centres.
+Write $e=\deg D_0$, $k=d/q$, $g_i=(h_i-e)/q$ for $i>0$,
+$q_0=p^{\nu_p(d)}$ and $F=\kk$. Thus $0\le g_1<\cdots<g_n$.
+We will use two further tests for degeneracy. Each test uses its
+own points in $M$ with the same derivative $d/dT$. The degrees
+$L,D,S_i,C_i$ and $H_I$ always refer to the original equation.
+
+\begin{lemma}\label{lem:scaled}
+We have $q=p^{\nu_p(d)}$ and $D_0'\ne0$. The elements
+\[
+ u_i,\qquad \xi_i=(\beta_i/D_0)^{1/q},\qquad w_*=(X/(D_0Y))^{1/q}
+\]
+belong to $M$ and satisfy a common equation $z'=Bz+Cz^2$ with
+$B,C\in F$ and $C\ne0$. Moreover
+\begin{equation}\label{eq:heightnew}
+ h_n+2e+q\le h_1+2h_2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The identity
+$f_*(Z)^q=D_0^{-d}f(D_0 Z^q)$ for
+$f_*(Z)=\prod_j(Z-u_j)+D_0^{-k}$ shows that the $\xi_i$ are
+its $d$ distinct roots. They are separable over $F$ and
+purely inseparable over $M$, hence in $M$. With $m=\sum_jm_j$
+and $\rho=D_0^m$ in \eqref{eq:units}, put
+\[
+ \eta_i=\rho J_i^q,\quad
+ J_i=\lambda^{1/q}\prod_j(\xi_i-u_j)^{m_j}=U-V\xi_i,
+ \qquad U^q=X/\rho,\quad V^q=D_0Y/\rho .
+\]
+Subtracting two of the linear expressions puts $V$, then $U$, in
+$M$, so separability gives $U,V\in F$ and $w_*=U/V$.
+The action on the $\xi_i,J_i$ has the original labels.
+
+\paragraph{The differential bound after scaling.}
+Use $1/J_i$ to define the nondegenerate set $\UU_*$ as in Section~3.
+For $I=\{i,j,l\}$ put $A_i^*=(\xi_j-\xi_l)J_i$ cyclically and
+$W_I^*=(A_i^*)'A_j^*-A_i^*(A_j^*)'$. Then $A_i=D_0\rho(A_i^*)^q$.
+If $\UU_*\ne\varnothing$ we claim
+\begin{equation}\label{eq:scale-bound}
+ L+q\le 6D/d-\EE_{\UU_*}(H_I-L)+q\deg\operatorname{rad}(D_0).
+\end{equation}
+Here $\operatorname{rad}$ denotes the monic squarefree part.
+In the proof of Lemma~\ref{lem:bound} replace $U_I$ by
+\[
+ \operatorname{rad}(D_0)^q
+ \frac{V_I(D_0\rho)^2(W_I^*)^q}{\eta_i\eta_j\eta_l}.
+\]
+At a finite place over $T=\alpha$ normalize $v(T-\alpha)=1$.
+Put $t=v(D_0)/q$, $u=v(\rho)/q$, $\chi=\mathbf1_{t>0}$ and
+$R_i=\sum_{j\ne i}v(\beta_i-\beta_j)$. All $\beta_i-x_j$ and $\eta_i$
+are units there. Hence $v(\xi_i-u_j)=-t$ and $v(J_i)=-u$.
+In implicit differentiation of $f_*$ the denominator has valuation
+$R_i/q-(d-1)t$. The numerator terms from the centres have valuation
+at least $-(d-1)t$, and the constant contributes at least $-dt-\chi$.
+Thus $v(\xi_i')\ge-t-\chi-R_i/q$. Also $v(U)\ge-u$, $v(V)\ge t-u$.
+These two inequalities follow from $U^q=X/\rho$ and $V^q=D_0Y/\rho$.
+At $t=0$ these rational functions are regular, and at $t>0$
+differentiation lowers their valuations by at most one.
+Throughout, this finite-place derivative estimate is applied
+directly only to rational functions over $K$. For elements of $M$
+such as $\xi_i$ we use the implicit derivative with its denominator.
+Consequently $v(J_i')\ge-u-\chi-R_i/q$. Writing
+$R_I^{\max}=\max_{i\in I}R_i$, we obtain
+\[
+ v(A_i^*)\ge-(t+u),\qquad
+ v((A_i^*)')\ge-(t+u)-\chi-R_I^{\max}/q .
+\]
+Each determinant term contains exactly one derivative, so
+$v(W_I^*)\ge-2(t+u)-\chi-R_I^{\max}/q$.
+As $v(V_I)\ge\max_{i\in I}R_i$, the displayed quantity is integral.
+At infinity omit a largest term. Its two companions recover the
+factor $(D_0\rho)^2$ exactly, and the differential loss is now $q$.
+The same Galois product and point marginals give \eqref{eq:scale-bound}.
+
+\paragraph{Excluding nondegeneracy at this stage.}
+The extra term is at most $q h_1\le d h_1$.
+The proof of Lemma~\ref{lem:low} applies to $r=0$ with
+$\ell_1>d+6/d$ for $d\ge8$ and $1079/49>7+19/21$ for $d=7$.
+The seven-point count now uses $1/J_i$. Their labels are still
+permuted transitively, and the degree comparison concerns $H_I$.
+For $r\ge2$, the same estimate
+as in \eqref{eq:rough} still yields $a=dL/C_r<6d-9$, since
+\[
+ 3((d-1)S_r-D)+(6d-9)h_r-d q h_1
+ \ge \tfrac12(d^2+3d-12)h_1>0 .
+\]
+The proof that $p\mid a$ uses only the original units.
+If all $c_j$ in \eqref{eq:unit} were divisible by $p$, we could
+use the same normalization $m_0=0$ in the definition of $J_i$.
+Adding an integer $a_0$ to every $m_j$ and adjusting $\lambda$ in
+\eqref{eq:units} multiplies $\rho$ by $D_0^{d a_0}$ and all of
+$J_i,U,V$ by $D_0^{-k a_0}$. This preserves degeneracy.
+Then $F_i^*=J_i/(\xi_i-u_r)$ would lie in $M^p$, and
+\[
+ 1/J_i=(1+V/F_i^*)/(U-u_rV),\qquad
+ (U-u_rV)^q=(X-x_rY)/\rho\ne0
+\]
+would give collinearity. Thus the original first-correction
+calculation in Lemma~\ref{lem:ties} applies. In that calculation
+the only use of $\UU\ne\varnothing$ was to get at least one
+$c_j$ prime to $p$, as just proved here from $\UU_*\ne\varnothing$.
+All the degrees, jumps and losses there are computed before scaling.
+This recovers
+\eqref{eq:cost} and \eqref{eq:basic} without a restriction on $p$.
+
+Section~7 excludes $r\ge4$. For $r=3$ and $p\mid d$ the lower
+bound excludes $d\ge10$ and gives $49>32$ for $d=7$ and $46>44$
+for $d=9$. At $d=8$ only $p=2$, $a=32,36$ with jumps $(2,1,1,1)$
+remain. By \eqref{eq:back} their pairs $(z_3,2z_4-z_5)$ are
+\[
+ (-79/11856,-5/1482),\qquad (1031/246330,209/27370).
+\]
+Both violate $0<2z_4-z_5<z_3$ from the two ties.
+
+For $r=2$ the bound on $H_I-L$ in Section~8 gives
+$dL<6D-2S_2+d q h_1$. Thus $A(a)>0$ and $B(a)+q_0 z_2>0$
+are necessary, using $q\le q_0$ and $h_1<h_2$. The cost still gives
+$7\le d\le10$. Using only the $A$ column of the full table in
+Section~8 and $p\mid a,d$ leaves the following cases, all with
+empty extra multiset.
+\[
+\begin{array}{c|rrrr}
+(d,p,a)&(7,7,28)&(8,2,34)&(8,2,36)&(8,2,38)\\ \hline
+ B(a)+q_0z_2 &-3/160&409/417384&-983/11484&-33143/214396
+\end{array}
+\]
+For the positive entry $\mu_2=2<h_3/h_2=6137/1385$ and
+$\mu_3=1$, precluding a tie. Hence $\UU_*=\varnothing$.
+
+\paragraph{The differential equation.}
+The proof of Proposition~\ref{prop:descent}, starting with $1/J_i$,
+gives $\xi_i'=R(\xi_i)$ and $w_*'=R(w_*)$ for $R(Z)=A+BZ+CZ^2$
+over $F$. Put $s_i=\sum_{j\ne i}\deg(u_i-u_j)$. Comparing the two
+highest coefficients and evaluating at $u_i$ gives
+\[
+ (R(u_i)-u_i')\prod_{j\ne i}(u_i-u_j)
+  = D_0^{-k} H_*,\qquad H_*=C\sum_j u_j+kD_0'/D_0 .
+\]
+Indeed $f_{*,T}+R f_{*,Z}=C(\sum u_j)f_*$ since $p\mid d$.
+The slopes between $\xi_0$ and $\xi_1,\xi_n$ give
+$\deg C\le-g_n-1$ and $\deg B\le-1$, so the centre errors
+have degrees at most $-s_i-ke-1$.
+
+For clarity, the interpolation in Proposition~\ref{prop:descent}
+works also at $g_1=0$. Fit $R_*(Z)=B_*Z+C_*Z^2$ to $u_1',u_2'$
+at $u_1,u_2$. The corresponding coefficient errors have degrees
+at most $-s_0-ke-1-g_1$ and $-s_0-ke-1-g_1-g_2$.
+For $2\le i<n$ multiplication of $R_*(u_i)-u_i'$ by
+$u_1u_2(u_2-u_1)$ gives a polynomial of degree at most
+$2g_i-s_0-ke+g_2-1<0$. Thus $R_*(u_i)=u_i'$ for all $i<n$.
+If $H_*\ne0$, the values of $R-R_*$ at $u_3,u_4,u_5$ have
+degrees strictly below $\deg H_*-ke-s_0$ since $s_i>s_0$ there.
+Interpolation at zero gives the same strict bound there, a
+contradiction. Hence $H_*=A=0$ and $R(u_i)=u_i'$ for every $i$.
+
+If $p\mid k$, then $C=0$ since $\sum u_j\ne0$. The nonzero $u_i$
+have equal logarithmic derivatives. Their zero multiplicities at
+each finite point agree modulo $p$ by taking residues. Hence
+$u_i=D_1 v_i^p$ with $D_1$ monic and all multiplicities below $p$.
+Every zero multiplicity in $D_0D_1^q$ is at most
+$(q-1)+q(p-1)=pq-1$. Since $pq\mid d$, this contradicts
+maximality of $q$.
+Thus $q=q_0$. If $D_0'=0$, all $x_i',\beta_i'$ vanish, and
+\eqref{eq:units} gives $\eta_i'=0$. Subtraction gives $X'=Y'=0$.
+Taking simultaneous $p$-th roots contradicts minimality of $L$.
+Now $H_*=0$ forces $C\ne0$. Finally
+\[
+ C=\frac{u_2'/u_2-u_1'/u_1}{u_2-u_1}
+\]
+has degree at least $-g_1-2g_2$. Comparing with $-g_n-1$
+proves \eqref{eq:heightnew}.
+\end{proof}
+
+\section{Fixing three centres and taking a maximal common root}
+\label{sec:proj}
+
+Choose any three distinct centre labels $a,b,c$ and put
+\[
+ \delta=x_b-x_a,\qquad
+ \gamma(z)=\frac{z-x_b}{z-x_a},\qquad s=\gamma(x_c),\qquad
+ \phi(z)=\gamma(z)/s,\qquad w=X/Y .
+\]
+Let $Q$ be the largest power of $p$ for which all finite images
+under $\phi$ of the centres, roots and $w$ belong to $M^Q$.
+This condition is independent of the ordered triple. Changing
+the three points sent to $\infty,0,1$ uses a fractional linear map
+over $M^Q$ whenever the condition holds. With $a,b,c=0,1,2$
+respectively,
+\[
+ \phi(x_3)-1=\frac{x_1(x_3-x_2)}{x_3(x_2-x_1)}
+ \quad\text{has degree } h_1-h_2<0 .
+\]
+Since $F\cap M^{p^j}=F^{p^j}$ by separability, every admissible
+power divides $h_2-h_1$. Thus $Q$ is finite.
+The logarithmic derivative of the difference of
+two distinct solutions in Lemma~\ref{lem:scaled} is $B+C(z_i+z_j)$.
+Thus their cross ratios have zero derivative and belong to $M^p$.
+The original points arise by taking $q$th powers and multiplying
+by $D_0$, whence $Q\ge pq$.
+
+Write $P_0=Q/q$ and define
+\[
+ b_i^Q=\phi(\beta_i),\qquad y_j^Q=\phi(x_j)\ (j\ne a),\qquad W^Q=\phi(w).
+\]
+Here $b_i$ are new root coordinates. We have $y_j,W\in F$ by
+separability. Also $\prod_i\gamma(\beta_i)=f(x_b)/f(x_a)=1$, so
+$s^d\in F^Q$. Taking $q$th roots gives $s^k\in F^{P_0}$.
+As $\gcd(k,P_0)=1$, a B\'ezout identity gives $s\in F^{P_0}$.
+Put $c_0=s^{-1/P_0}$. Its derivative may be nonzero.
+
+In fact $pq\le Q\le q^2$. To see the upper bound, use the
+triple $(0,1,2)$. Then $s=(1-u_1/u_2)^q$, and
+$(u_1/u_2)'=C(u_1-u_2)u_1/u_2\ne0$ by Lemma~\ref{lem:scaled}.
+Thus $s\notin F^{pq}$, so $P_0\le q$. In particular, if $q=p$
+then $Q=p^2$ and $c_0'\ne0$ in these coordinates.
+
+For any of the triples, by Galois invariance
+$G(Z)=\prod_i(Z-b_i)$ is in $F[Z]$. Comparing roots and leading
+coefficients gives $G(Z)^Q=\mathcal F(Z^Q)$, where
+\begin{align*}
+ \mathcal F(U)&=(U-s^{-1})^d f\left(x_a+\frac{\delta}{1-sU}\right)\\
+ &=(U-s^{-1})^d+
+ (-1)^d s^{-d}\delta\prod_{j\ne a}\big((x_b-x_j)-(x_a-x_j)sU\big).
+\end{align*}
+The second summand has degree $d-1$ in $U$ and distinct zeros
+$y_j^Q$ for $j\ne a$. The first is $(Z^q-c_0)^{kQ}$ at $U=Z^Q$.
+Taking the difference in $F[Z]$ gives, for some $J\in F^\times$,
+\begin{equation}\label{eq:newG}
+ G(Z)=(Z^q-c_0)^k+J\prod_{j\ne a}(Z-y_j).
+\end{equation}
+
+For $I=\{i,j,l\}$ put $B_i=(b_j-b_l)(W-b_i)$ cyclically.
+Use
+\[
+ \phi(z)-\phi(z')=\frac{\delta(z-z')}{s(z-x_a)(z'-x_a)}
+\]
+at two roots and at $w$ and a root. This gives
+\[
+ A_i=\kappa_I B_i^Q,\qquad
+ \kappa_I=\frac{s^2(X-x_aY)}{\delta^2}\prod_{t\in I}(\beta_t-x_a).
+\]
+Let $\mathcal V$ consist of the triples with $(B_i/B_j)'\ne0$.
+Equivalently these are the noncollinear triples of $1/(W-b_i)$
+over $M^p$. This set is Galois invariant. Since $(B_i/B_j)^Q=A_i/A_j$,
+uniqueness of the $Q$th root fixes the ordered ratio $B_i/B_j$
+even before differentiation. Thus both the set and the following
+expression are independent of the choice of the three centres.
+\[
+ \kappa_I^2\Omega_I^Q=A_j^2\big((B_i/B_j)'\big)^Q,\qquad
+ \Omega_I=B_i'B_j-B_iB_j'.
+\]
+
+\begin{lemma}\label{lem:projective}
+If $\mathcal V\ne\varnothing$, then
+\[
+                 dL<6D+d^2(h_1+2h_2).
+\]
+\end{lemma}
+\begin{proof}
+At a finite place use the valuation and $R_i$ from the proof of
+Lemma~\ref{lem:scaled}. Write $\pi=T-\alpha$. Let $m$ be the minimum
+of $v(x_i-x_j)$ over all distinct pairs of centres. Group all
+centres by the residues of $x_i/\pi^m$. These quotients are
+integral because $x_0=0$. There are at least two groups.
+
+If there are at least three groups, take $a,b,c$ in different groups,
+interchanging $a,b$ if needed to ensure
+$v(X-x_aY)\le v(X-x_bY)$. Then $v(\delta)=m$ and $t=v(s)=0$.
+If there are just two groups, choose $b,c$ with smallest difference
+valuation among all pairs within a group and take $a$ in the other
+group. Now $v(\delta)=m$ and $t=v(s)>0$ is the smallest excess of a
+within-group valuation over $m$. Since $P_0\mid t$, we have $Q\le qt$
+in this case. Put
+\[
+ \tau_\alpha=\begin{cases}dm&t=0,\\ qm+Q&t>0.\end{cases}
+\]
+In the two-group case at least two of $x_0,x_1,x_2$ lie in the same
+group. In both cases
+\[
+ \tau_\alpha\le d(m+t)\le d\,v(x_1x_2(x_2-x_1)),\qquad
+ \sum_\alpha\tau_\alpha\le d(h_1+2h_2).
+\]
+
+Put $Z_a=X-x_aY$. The difference formulas give
+\[
+ v\big(s(b_i-b_j)^Q\big)=m+v(\beta_i-\beta_j),\qquad
+ v\big(s Z_a(W-b_i)^Q\big)=m .
+\]
+We claim
+\begin{equation}\label{eq:localnew}
+ v(s(b_i')^Q)\ge m-\tau_\alpha-R_i,\qquad
+ v(s Z_a(W')^Q)\ge m-\tau_\alpha .
+\end{equation}
+For the first inequality $G_Z(b_i)^Q$ has valuation
+$(d-1)(m-t)+R_i$. If $t=0$ all $b_i$ are integral, so the rational
+coefficients of $G$ and their derivatives are regular. This gives
+the assertion by implicit differentiation. If $t>0$ we estimate
+$G_T(b_i)^Q$ by the two terms of \eqref{eq:newG}. For the first,
+\[
+ v((b_i^q-c_0)^Q)=q(m-t),\qquad v((c_0')^Q)\ge-qt-Q ,
+\]
+so the contribution has valuation at least $(d-q)m-dt-Q$.
+For the second, the expansion of $\mathcal F$ shows that the
+$Q$th power of its coefficient of $Z^j$ has valuation at least
+$dm+(j-d)t$. Differentiate the rational coefficient before taking
+its $Q$th power. This costs at most $Q$, and $v(b_i^Q)=-t$.
+The contribution is thus bounded below by $dm-dt-Q$.
+Thus the bound for $v(s(b_i')^Q)$ is at least
+\[
+ t+(d-q)m-dt-Q-(d-1)(m-t)-R_i=m-qm-Q-R_i .
+\]
+This proves the first inequality.
+For the second, $W$ is regular if $t=0$ by our ordering. If $t>0$,
+use $W^Q=(X-x_bY)/(s Z_a)$ and rational differentiation to obtain
+the lower bound $v(X-x_bY)-Q\ge-Q$.
+
+In each determinant term only one factor of one $B_i$ is differentiated.
+Pair its two factors with $s$ and $sZ_a$, respectively, after
+taking $Q$th powers. The undifferentiated factors give at least $m$
+each. The differentiated factor gives at least
+$m-\tau_\alpha-\max_{i\in I}R_i$ by \eqref{eq:localnew} and $v(Z_a)\ge0$.
+As $v(\kappa_I)=2t+v(Z_a)-2m$, this yields
+\[
+ v(\kappa_I^2\Omega_I^Q)\ge-\tau_\alpha-\max_{i\in I}R_i .
+\]
+The product of the squares over $\mathcal V$ of
+\[
+ \left(\prod_\alpha(T-\alpha)^{\tau_\alpha}\right)
+ \frac{V_I\kappa_I^2\Omega_I^Q}{\prod_{i\in I}\eta_i}
+\]
+therefore lies in $K[T]\setminus\{0\}$. The choice of coordinates
+was local, but the quantities being multiplied are independent of
+that choice up to sign. At infinity omit a largest $A_i$ as before.
+The common factor cancels and the differential loss is $Q$. Thus
+\[
+ L+Q\le 6D/d-\EE_{\mathcal V}(H_I-L)+d(h_1+2h_2).
+\]
+Since $H_I\ge L$, this proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:no-proj}
+Every triple at the maximal level is degenerate.
+\end{lemma}
+\begin{proof}
+Suppose $\mathcal V\ne\varnothing$. Let $b=\max(2,r)$.
+The integer equations \eqref{eq:mode} give
+\[
+ E_i=dL/C_i\in\ZZ_{>0}\quad(i\ge b),\qquad
+ E_{i-1}-E_i=i q_i,\quad q_i\in\ZZ_{>0}\quad(i>b),
+\]
+as in Sections~4 and~6. For $r=0$ we use only the equations
+starting at $i=2$. We first show $b<n$ and, for $r\ge3$,
+\begin{equation}\label{eq:jumpnew}
+                     q_{r+1}\ge p^{r-2}.
+\end{equation}
+For $r\ge3$ normalize $m_0=0$ and use $c_j=m_j-\mathbf1_{j=r}$.
+The entries before $r$ vanish, $c_r=E_r$, and $c_j$ for $j>r$
+are the partial sums of the jumps starting at $r+1$. These facts
+and \eqref{eq:exact}--\eqref{eq:prod} only use the original units
+and degrees. We allow all the $c_j$ to be divisible by $p$. The argument
+with $F_i^*$ in Section~\ref{sec:scale} was specific to that
+scaling. In the present coordinates the factor $(b_i^q-c_0)^k$
+in \eqref{eq:newG} need not be a $p$th power.
+
+Adjoin the exact loss itself to the family of lines. With
+$\mu_j=p^{\nu_p(c_j)}$ for $j\ge r$, the minimum of
+\[
+        \mu_j(h_j-x)\quad(r\le j\le n),\qquad S_r+2h_r-x
+\]
+is attained at least twice at each $x=h_i$, $1\le i<r$.
+If a genuine factor alone attained the minimum, its first correction
+would survive too early. If the last line alone attained it, every
+correction would come too late. The extra line has height
+$S_r+2h_r>h_n$ and weight one. As in Lemma~\ref{lem:ties}, only
+successive strict minima in the list of weights can contribute.
+As $x$ increases, minimizing weights are nondecreasing. Thus $r-1$
+ties require at least $r$ distinct weights among $d-r+1$ lines.
+In particular $2r\le d+1$ and $r<n$. If $\mu_{r+1}<\mu_r$, at least
+$r-1$ successive minima remain starting with $\mu_{r+1}$. Otherwise
+$\mu_{r+1}\ge\mu_r$. Hence $q_{r+1}=c_{r+1}\ge\mu_{r+1}\ge p^{r-2}$.
+
+In the bound of Lemma~\ref{lem:projective}, raise $h_1,\ldots,h_b$
+to $h_b$ on the right. This leaves $C_b$ unchanged and gives
+\[
+ E_b<
+ \frac{(6d-3)d h_b+\sum_{j>b}6j(h_j-h_b)}
+      {d h_b+\sum_{j>b}(h_j-h_b)}
+ \le 6d-3 .
+\]
+Thus $E_b\le6d-4$. Since $C_b\ge(d-1)h_b+h_n$ and
+$h_n<3h_2\le3h_b$ by \eqref{eq:heightnew}, we have
+$E_n/E_b=C_b/(d h_n)>(d+2)/(3d)$. It follows that
+\[
+ \frac{d(d-1)}2-3\le M_0:=\sum_{i>b}i q_i
+   =E_b-E_n<\frac{2(d-1)}{3d}(6d-4)<4(d-1).
+\]
+The lower bound is immediate for $b=2$. For $b=r\ge3$ it improves
+by one, by \eqref{eq:jumpnew} and
+$(r+1)2^{r-2}\ge1+\sum_{i=3}^{r+1}i$. The latter holds at $r=3$
+with equality and the left side increases by $(r+3)2^{r-2}>r+2$.
+
+This excludes $d\ge9$. For $b\ge3$ we would have
+$26\le M_0<77/3$ at $d=8$ and, since $p=7$ at $d=7$,
+$28\le M_0<152/7$ there. Only $b=2$ and $d=7,8$ remain.
+Telescoping \eqref{eq:back} from $n$ down to $2$ gives
+\[
+ \frac{h_2}{h_n}=d\frac{E_n}{E_2}
+ \left(\frac13-\sum_{j=3}^n\frac{E_2}{j(j+1)E_j}\right).
+\]
+The parenthesis is positive. Replacing $E_2$ by $6d-4$ and every
+$q_i$, $i\ge3$, by one increases or preserves every
+$E_j/E_2=1-\sum_{i=3}^j i q_i/E_2$ and hence both positive factors.
+The comparison values need not come from a solution.
+The resulting bounds are
+\[
+ \begin{array}{ccc}
+ d&\text{comparison values of } E_2,\ldots,E_n&\text{upper bound on } h_2/h_n\\ \hline
+ 7&38,35,31,26,20&4943/15314\\
+ 8&44,41,37,32,26,19&341505/1735448
+ \end{array}
+\]
+Both are below $1/3$, contradicting \eqref{eq:heightnew}.
+\end{proof}
+
+\section{The contradiction at the maximal level}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main} for $p\mid d$]
+Fix $(a,b,c)=(0,1,2)$ in Section~\ref{sec:proj}. Thus
+$\delta=x_1$ and $s=1-x_1/x_2$.
+By Lemma~\ref{lem:no-proj} the points $1/(W-b_i)$ have all triples
+degenerate. The argument of Proposition~\ref{prop:descent} gives
+\[
+ b_i'=R_*(b_i),\qquad W'=R_*(W),\qquad
+ R_*(Z)=A+BZ+CZ^2\in F[Z].
+\]
+Indeed, if $u_i^*=1/(W-b_i)$, complete degeneracy gives
+$(u_i^*)'=\alpha u_i^*+\lambda$ with Galois invariant coefficients.
+Thus $R_*(Z)=W'+\alpha(W-Z)+\lambda(W-Z)^2$.
+Since $p\mid d$, the polynomial $G_T+R_*G_Z$ vanishes on the roots
+and has degree at most $d$. Its leading coefficient gives
+\[
+                  G_T+R_*G_Z=HG,\qquad H=C\sum_i b_i .
+\]
+The degrees of $b_0,b_1,b_i$ for $i\ge2$ are $(S+h_1)/Q$,
+$-(S+h_1)/Q$, and zero, respectively. Comparing the logarithmic
+derivatives of $b_0-b_1$ and $b_2-b_1$ gives
+\[
+                 \deg C\le-(S+h_1)/Q-1,\qquad \deg H\le-1 .
+\]
+
+Define a polynomial of degree at most two and rational functions by
+\begin{align*}
+ \mathcal R(z)&=\frac{s z^2}{\delta}
+ \left[A^Q+B^Q\frac{1-\delta/z}{s}
+              +C^Q\left(\frac{1-\delta/z}{s}\right)^2\right],\\
+ v_0&=0,\qquad v_i=\frac{s x_i^2}{\delta}(y_i')^Q\quad(i>0).
+\end{align*}
+Here $v_i$ are scalars, independent of the eigenvectors in Section~2.
+We claim
+\begin{equation}\label{eq:interproj}
+ (\mathcal R(x_i)-v_i)\Delta_i=H^Q+K_0 x_i^q,\qquad
+             K_0=k(c_0')^Q(-s/\delta)^q .
+\end{equation}
+For $i>0$ formula \eqref{eq:newG} gives
+$G_T(y_i)=-k c_0'(y_i^q-c_0)^{k-1}-y_i'G_Z(y_i)$.
+By coefficient comparison in $G(Z)^Q=\mathcal F(Z^Q)$ we have
+$G_Z(Z)^Q=\mathcal F_U(Z^Q)$, since the integer coefficient $j$
+in a formal derivative satisfies $j^Q=j$ in $K$. The logarithmic
+derivative of $(U-s^{-1})^d$ in $U$ vanishes. Hence
+\[
+ \frac{G_Z(y_i)^Q}{G(y_i)^Q}=
+ \frac{\mathcal F_U(y_i^Q)}{\mathcal F(y_i^Q)}
+ =\frac{s x_i^2}{\delta}\Delta_i,\qquad
+ (y_i^q-c_0)^Q=(-\delta/(s x_i))^q .
+\]
+Evaluation of the differential identity for $G$ gives
+\eqref{eq:interproj}. At $i=0$, use
+$\sum_i b_i^Q=(\delta/s)\Delta_0$, which follows from
+$f_z(0)/f(0)=-\sum_i1/\beta_i$, and $\mathcal R(0)=C^Q\delta/s$.
+
+Since $\deg(c_0-1)=(h_1-h_2)/P_0$, we have
+$\deg K_0\le-q h_2-Q$. Also $v_0=v_1=v_2=0$, so
+$\deg\mathcal R(x_i)\le-S-Q$ for $i=0,1,2$. Interpolation at these
+three points and \eqref{eq:interproj} give, for $i\ge3$,
+\begin{align*}
+ \deg\mathcal R(x_i)&\le-S-Q+2h_i-h_1-h_2<-h_1-2h_2,\\
+ \deg(\mathcal R(x_i)-v_i)&\le-S_i+q(h_i-h_2)-Q\\
+ &\le h_i-dh_2-Q<-h_1-2h_2 .
+\end{align*}
+Here $S>2h_n+h_2$ follows from $n\ge6$ and $h_n<3h_2$.
+We used $S_i\ge(d-1)h_i$ and $q\le d$ in the second bound.
+But $y_i^Q=x_2(x_i-x_1)/(x_i(x_2-x_1))$, so the reduced denominator
+of $y_i$ has degree at most $(h_i+h_2)/Q$. If $y_i'\ne0$, the
+quotient rule gives $\deg v_i\ge-h_1-2h_2$. Thus all $v_i$ vanish.
+
+Suppose $\mathcal R=\sum_{l=0}^2 R_l z^l$ is nonzero. Put
+$M_0(x)=\max_l(\deg R_l+lx)$. For all $i=2,\ldots,n$ we have
+\[
+                       S_i+M_0(h_i)>\deg H^Q .
+\]
+This is immediate for $H=0$. Otherwise \eqref{eq:interproj} at zero
+gives $\deg R_0+S=\deg H^Q$ and $S_i>S$. The maximum in $M_0$
+can tie at no more than two heights. At every other index
+\eqref{eq:interproj} forces $K_0\ne0$ and
+\[
+                    S_i+M_0(h_i)-q h_i=\deg K_0 .
+\]
+On the entire sequence $i=2,\ldots,n$ the successive secant
+slopes of the left side increase strictly, since
+$(S_{i+1}-S_i)/(h_{i+1}-h_i)=i$ and $M_0$ is convex.
+Skipping any tied heights preserves strict increase, as the
+remaining slopes are weighted averages over disjoint consecutive
+intervals. Thus a given level occurs at most twice.
+This accounts for at most four indices, whereas $n-1\ge5$.
+
+We conclude that $\mathcal R=0$, so $A=B=C=0$.
+All $b_i,W,y_j$ now have zero derivative. All the original finite
+images therefore belong to $M^{pQ}$, contradicting maximality.
+This excludes positive $L$ also when $p\mid d$. The constant cases
+were settled in Section~5.
+\end{proof}
+
+\section*{AI-use disclosure}
+This manuscript was primarily generated with the assistance of AI. Independent human verification is not claimed.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{C}
+P.~Chen,
+\emph{Split Thue equations with strictly increasing degrees and a diameter
+criterion for units},
+\href{https://aixiv.online/html/2612.10221v1}{aiXiv:2612.10221v1}
+(2026), preprint, Sections~2--4.
+\bibitem{Early}
+\emph{Non-Constant Right-Hand Sides and Positive-Characteristic Phenomena
+in Split-Type Function-Field Thue Equations}, working manuscript,
+Section~3.
+\bibitem{Z}
+V.~Ziegler,
+\href{https://doi.org/10.1216/RMJ-2010-40-2-723}{On Thue equations of splitting
+type over function fields},
+\emph{Rocky Mountain J. Math.} \textbf{40} (2010), no.~2, 723--747.
+\end{thebibliography}
+\end{document}
